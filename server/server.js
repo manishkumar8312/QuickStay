@@ -1,3 +1,10 @@
+import express from "express";
+import "dotenv/config";
+import cors from "cors";
+import connectDB from "./configs/db.js";
+import { clerkMiddleware } from '@clerk/express'
+import clerkWebhooks from "./controllers/clerkWebhooks.js";
+import paymentRoute from "./routes/payments.js"
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -26,6 +33,10 @@ app.post('/api/webhooks/clerk', express.raw({type: 'application/json'}), clerkWe
 // Regular JSON parsing
 app.use(express.json());
 
+app.use('/api/clerk', clerkWebhooks);
+app.use("/api/payment",paymentRoute);
+app.get('/', (req, res) => {
+    res.send("API is Up and running");
 // Attach Clerk middleware (parses auth tokens)
 app.use(clerkMiddleware());
 
